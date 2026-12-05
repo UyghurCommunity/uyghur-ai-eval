@@ -70,14 +70,12 @@ When working from this checkout, use `node bin/ug-eval.js` in place of `ug-eval`
 
 ## Package API
 
-The npm-ready package is named **`@uyghurcommunity/ai-eval`** and exposes an ESM API with TypeScript declarations. npm registry publication is pending. Once the GitHub v0.1.0 release is available, install directly from its source archive:
+The package [`@uyghurcommunity/ai-eval`](https://www.npmjs.com/package/@uyghurcommunity/ai-eval) is on npm and exposes an ESM API with TypeScript declarations:
 
 ```bash
-npm install https://github.com/UyghurCommunity/uyghur-ai-eval/archive/refs/tags/v0.1.0.tar.gz
+npm install @uyghurcommunity/ai-eval
 npx ug-eval validate
 ```
-
-No claim of npm registry availability is made by this repository.
 
 ```js
 import {
