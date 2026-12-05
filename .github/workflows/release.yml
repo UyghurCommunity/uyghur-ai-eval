@@ -1,0 +1,63 @@
+name: Release to npm
+
+# Publishes to npm when a GitHub release is published (tag vX.Y.Z matching
+# package.json), or when run by hand from the Actions tab.
+#
+# Authentication: NPM_TOKEN (an organization secret) for the first release.
+# Once each package exists on npm, configure Trusted Publishing for it
+# (npmjs.com -> package -> Settings -> Trusted publishing: this repository,
+# workflow file release.yml) and delete NPM_TOKEN. npm then authenticates
+# this workflow through GitHub's OIDC token, with no stored secret.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm provenance and trusted publishing
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
+
+      - name: Check the release tag matches package.json
+        if: github.event_name == 'release'
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "Release tag $GITHUB_REF_NAME does not match package.json version $version."
+            exit 1
+          fi
+
+      - name: Test and publish package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already on npm; skipping."
+            exit 0
+          fi
+          if [ -n "$(node -p "Object.keys(require('./package.json').devDependencies || {}).join('')")" ]; then
+            npm install --no-audit --no-fund
+          fi
+          npm test
+          npm publish --provenance --access public
+
