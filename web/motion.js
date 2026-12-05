@@ -13,7 +13,8 @@ function updateMotion() {
   toggle.setAttribute('aria-pressed', String(stopped));
   toggle.disabled = reduced.matches;
   label.textContent = reduced.matches ? 'ھەرىكەت ئازايتىلغان' : stopped ? 'ھەرىكەتنى قوزغىتىش' : 'ھەرىكەتنى توختىتىش';
-  icon.textContent = stopped ? '▷' : 'Ⅱ';
+  icon.classList.toggle('ic-play', stopped);
+  icon.classList.toggle('ic-pause', !stopped);
   toggle.setAttribute('aria-label', reduced.matches ? 'سىستېما تەڭشىكى بويىچە ھەرىكەت ئازايتىلغان' : label.textContent);
 }
 

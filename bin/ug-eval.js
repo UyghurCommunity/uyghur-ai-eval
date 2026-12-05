@@ -15,7 +15,7 @@ Usage:
 
 Score writes <prefix>.json and <prefix>.md with --out; otherwise Markdown goes to stdout.
 Tasks exports prompts without reference answers. Sample emits synthetic fixtures, never model results.
-No model, account, API key, or network connection is required. Dataset v0.1.0 is not expert-reviewed.
+No model, account, API key, or network connection is required. Dataset v0.1.1 is not expert-reviewed.
 `;
 
 function argumentsFor(args) {

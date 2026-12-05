@@ -1,6 +1,6 @@
 {
   "name": "@uyghurcommunity/ai-eval",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline evaluation tools and a transparent draft task set for Uyghur AI responses.",
   "type": "module",
   "license": "MIT",
@@ -27,7 +27,8 @@
     "README.md",
     "LICENSE",
     "LICENSE-DATA",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "test": "node --test",
