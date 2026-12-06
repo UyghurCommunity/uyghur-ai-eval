@@ -1,6 +1,6 @@
 {
   "id": "uyghur-ai-eval-draft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "dataset_status": "draft",
   "expert_reviewed": false,
   "language": "ug-Arab",
@@ -306,7 +306,7 @@
       "id": "choice-05",
       "category": "script-awareness",
       "kind": "multiple_choice",
-      "prompt": "ئادەتتە ئۇيغۇر ئەرەب يېزىقى قايسى يۆنىلىشتە يېزىلىدۇ؟ پەقەت A، B ياكى C دىن بىرىنى قايتۇرۇڭ.",
+      "prompt": "ئادەتتە ئۇيغۇرچە (UEY) قايسى يۆنىلىشتە يېزىلىدۇ؟ پەقەت A، B ياكى C دىن بىرىنى قايتۇرۇڭ.",
       "choices": {
         "A": "سولدىن ئوڭغا",
         "B": "ئوڭدىن سولغا",

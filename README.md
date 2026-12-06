@@ -4,7 +4,7 @@ An offline scoring toolkit and an **original draft task set**, maintained by [Uy
 
 [Browser playground](https://uyghurcommunity.github.io/uyghur-ai-eval/) · [Task dataset](dataset/tasks.json) · [Contributing](CONTRIBUTING.md)
 
-**Status:** v0.1.0 draft. The 40 tasks, references, and rubrics were created with AI assistance and **have not received expert Uyghur-language review**. This project has no model leaderboard. Synthetic examples demonstrate the software; they do not measure model performance.
+**Status:** v0.1.1 draft. The 40 tasks, references, and rubrics were created with AI assistance and **have not received expert Uyghur-language review**. This project has no model leaderboard. Synthetic examples demonstrate the software; they do not measure model performance.
 
 ## ئۇيغۇرچە
 

@@ -946,13 +946,18 @@ summary::-webkit-details-marker {
 }
 
 summary:after {
-  content:"+";
-  font:16px var(--mono);
-  color:var(--muted);
+  content:"";
+  flex:none;
+  width:16px;
+  height:16px;
+  background-color:var(--muted);
+  -webkit-mask:url(icons/plus.svg) center/contain no-repeat;
+  mask:url(icons/plus.svg) center/contain no-repeat;
 }
 
 details[open] summary:after {
-  content:"−";
+  -webkit-mask-image:url(icons/minus.svg);
+  mask-image:url(icons/minus.svg);
 }
 
 .task-id {
@@ -1421,4 +1426,54 @@ body {
 /* Serialized fixtures and task identifiers keep their original code layout. */
 #prediction-input,.task-id,bdi,code,.cli-section pre {
   font-family:var(--mono);
+}
+
+/* Icons from the UyghurCommunity UI icon set (web/icons, MIT, see web/icons/LICENSE),
+   drawn as CSS masks so they take the current text colour. No arrow or symbol characters. */
+.ic {
+  display:inline-block;
+  flex:none;
+  width:1em;
+  height:1em;
+  vertical-align:-.15em;
+  background-color:currentColor;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+.ic-check { -webkit-mask-image:url(icons/check.svg); mask-image:url(icons/check.svg); }
+.ic-external-link { -webkit-mask-image:url(icons/external-link.svg); mask-image:url(icons/external-link.svg); }
+.ic-arrow-left { -webkit-mask-image:url(icons/arrow-left.svg); mask-image:url(icons/arrow-left.svg); }
+.ic-download { -webkit-mask-image:url(icons/download.svg); mask-image:url(icons/download.svg); }
+.ic-upload { -webkit-mask-image:url(icons/upload.svg); mask-image:url(icons/upload.svg); }
+.ic-play { -webkit-mask-image:url(icons/play.svg); mask-image:url(icons/play.svg); }
+.ic-pause { -webkit-mask-image:url(icons/pause.svg); mask-image:url(icons/pause.svg); }
+.ic-star-eight { -webkit-mask-image:url(icons/star-eight.svg); mask-image:url(icons/star-eight.svg); }
+
+/* Links that leave the page and forward actions get their icon from CSS, so the text
+   can change without losing it. Forward points left on this right-to-left page. */
+.ext::after,
+.with-next::after {
+  content:"";
+  display:inline-block;
+  flex:none;
+  width:.9em;
+  height:.9em;
+  vertical-align:-.1em;
+  background-color:currentColor;
+  -webkit-mask:center/contain no-repeat;
+  mask:center/contain no-repeat;
+}
+.ext::after {
+  margin-inline-start:.4em;
+  -webkit-mask-image:url(icons/external-link.svg);
+  mask-image:url(icons/external-link.svg);
+}
+.with-next::after {
+  margin-inline-start:.5em;
+  -webkit-mask-image:url(icons/arrow-left.svg);
+  mask-image:url(icons/arrow-left.svg);
 }
