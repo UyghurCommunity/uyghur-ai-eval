@@ -1,13 +1,5 @@
-@font-face {
-  font-family:"ALKATIP Basma";
-  src:url("https://db.onlinewebfonts.com/t/3c16518f40da2fc2901f37666c0556a7.woff2") format("woff2"),
-      url("https://db.onlinewebfonts.com/t/3c16518f40da2fc2901f37666c0556a7.woff") format("woff"),
-      url("https://db.onlinewebfonts.com/t/3c16518f40da2fc2901f37666c0556a7.ttf") format("truetype");
-  font-weight:normal;
-  font-style:normal;
-  font-display:swap;
-}
-
+@import url("https://uyghurcommunity.github.io/uyghur-fonts/alkatip-basma.css");
+@import url("https://uyghurcommunity.github.io/uyghur-fonts/noto-naskh-arabic.css");
 :root {
   color-scheme:light;
   --paper:#f5f2e9;
@@ -18,10 +10,10 @@
   --gold:#b17b32;
   --teal:#164b45;
   --red:#9d443e;
-  --uyghur:"ALKATIP Basma",Tahoma,Arial,sans-serif;
+  --uyghur:"ALKATIP Basma","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
   --latin:Tahoma,Arial,sans-serif;
   --sans:var(--uyghur);
-  --mono:ui-monospace,SFMono-Regular,Consolas,"ALKATIP Basma",monospace;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"ALKATIP Basma","Noto Naskh Arabic",monospace;
 }
 
 * {
@@ -1396,7 +1388,7 @@ html[data-motion="paused"] {
 
 /* Uyghur typography is independent of the interface's current language. */
 .alkatip-basma {
-  font-family: "ALKATIP Basma", serif;
+  font-family: "ALKATIP Basma", "Noto Naskh Arabic", serif;
   direction:rtl;
   unicode-bidi:embed;
   line-height:2.2;
